@@ -209,6 +209,9 @@ export const InteractiveFlow = () => {
           ease: 'none',
         }, 0);
 
+        // --- PHASE 0: BOOTED INTRO (fades out as soon as user starts scrolling) ---
+        tl.to('.desc-booted', { opacity: 0, y: '-3vh', pointerEvents: 'none', duration: 0.4 }, 0.05);
+
         // --- PHASE 1: BORROW ---
         // Motion trail stagger paths
         tl.fromTo('.trail-ghost-borrow-1', { x: 0, y: 0 }, { x: -8, y: 2, duration: 1.2 }, 0.1);
@@ -288,6 +291,9 @@ export const InteractiveFlow = () => {
           ease: 'none',
         }, 0);
 
+        // --- PHASE 0: BOOTED INTRO (fades out as soon as user starts scrolling) ---
+        tl.to('.desc-booted', { opacity: 0, y: '-3vh', pointerEvents: 'none', duration: 0.4 }, 0.05);
+
         // --- PHASE 1: BORROW ---
         tl.fromTo('.desc-borrow', 
           { opacity: 0, y: '8vh' },
@@ -349,6 +355,45 @@ export const InteractiveFlow = () => {
             </div>
           )}
 
+          {/* Just-Booted prompt (visible at scroll=0 right after unlocking, fades out on scroll) */}
+          {isBooted && (
+            <div className="desc-booted absolute inset-0 flex flex-col items-start justify-center space-y-3 pointer-events-none pr-8 md:pr-0">
+              {/* TOP creative curved arrow pointing right to the booted phone */}
+              <div className="flex items-center gap-2 mb-1">
+                <span className="font-handwriting text-[22px] font-bold text-accent-lime -rotate-3 whitespace-nowrap">
+                  app unlocked!
+                </span>
+                <svg width="130" height="48" viewBox="0 0 130 48" fill="none" className="overflow-visible">
+                  <path
+                    d="M 4 32 C 30 4, 72 6, 86 24 C 94 34, 74 38, 76 24 C 78 10, 106 12, 124 24"
+                    stroke="#C8FF3D"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeDasharray="5 4"
+                    fill="none"
+                  />
+                  <path
+                    d="M 115 17 L 125 25 L 114 30"
+                    stroke="#C8FF3D"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </div>
+              <span className="font-jetbrains text-[10px] sm:text-xs font-normal text-ink brutal-pill bg-accent-lime px-3 sm:px-4 py-1 sm:py-1.5">
+                // system ready
+              </span>
+              <h3 className="font-bricolage text-3xl md:text-5xl font-extrabold text-white leading-tight">
+                Scroll to explore<br />the flow.
+              </h3>
+              <p className="font-jakarta text-sm md:text-base text-white/65 leading-relaxed max-w-xs sm:max-w-sm">
+                Keep scrolling down to see how Borrow, Earn, and Learn work together inside CreditBuddy.
+              </p>
+            </div>
+          )}
+
           {/* Dynamic Scroll descriptions (Title text exactly over paragraph text) */}
           <div className="desc-borrow absolute inset-0 flex flex-col items-start justify-start md:justify-center pt-16 md:pt-0 space-y-2.5 sm:space-y-4 opacity-0 pointer-events-none pr-8 md:pr-0">
             {/* Title directly over paragraph text */}
@@ -368,9 +413,57 @@ export const InteractiveFlow = () => {
             <p className="font-jakarta text-xs sm:text-base md:text-lg text-white/70 leading-relaxed max-w-xs sm:max-w-sm">
               Tuition payments, exam registrations, or campus needs? Get approved in 60 seconds with 0% interest for the first 30 days. Linked securely to your student ID.
             </p>
+
+            {/* Phase 1 BOTTOM creative arrow sweeping toward right phone */}
+            <div className="flex items-center gap-2 pt-2">
+              <span className="font-handwriting text-[20px] font-bold text-accent-lime -rotate-3 whitespace-nowrap">
+                instant ₹ inside
+              </span>
+              <svg width="145" height="46" viewBox="0 0 145 46" fill="none" className="overflow-visible">
+                <path
+                  d="M 4 14 C 32 42, 68 38, 78 22 C 86 10, 66 8, 68 22 C 70 36, 108 38, 138 18"
+                  stroke="#C8FF3D"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                <path
+                  d="M 129 14 L 140 17 L 134 27"
+                  stroke="#C8FF3D"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+              </svg>
+            </div>
           </div>
 
           <div className="desc-earn absolute inset-0 flex flex-col items-start justify-start md:justify-center pt-16 md:pt-0 space-y-2.5 sm:space-y-4 opacity-0 pointer-events-none pr-8 md:pr-0">
+            {/* Phase 2 TOP creative arrow arching left toward phone */}
+            <div className="flex items-center gap-2 -mb-1">
+              <svg width="140" height="46" viewBox="0 0 140 46" fill="none" className="overflow-visible">
+                <path
+                  d="M 134 32 C 106 4, 72 8, 62 24 C 54 36, 74 36, 70 22 C 66 8, 32 10, 6 28"
+                  stroke="#FFD23F"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                <path
+                  d="M 15 31 L 4 29 L 9 19"
+                  stroke="#FFD23F"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+              </svg>
+              <span className="font-handwriting text-[20px] font-bold text-accent-gold rotate-3 whitespace-nowrap">
+                earn on campus
+              </span>
+            </div>
+
             {/* Title directly over paragraph text */}
             <div className="word-earn relative flex items-center justify-start font-bricolage font-extrabold text-3xl sm:text-5xl md:text-[4.5rem] lg:text-[5.5rem] uppercase select-none leading-none mb-1">
               <span className="trail-ghost trail-ghost-earn-3 absolute text-accent-gold/10">EARN</span>
@@ -408,6 +501,30 @@ export const InteractiveFlow = () => {
             <p className="font-jakarta text-xs sm:text-base md:text-lg text-white/70 leading-relaxed max-w-xs sm:max-w-sm">
               No textbook fluff. Master budgeting, taxes, card building, and mutual funds via interactive, byte-sized modules. Secure your future before you graduate.
             </p>
+
+            {/* Phase 3 BOTTOM creative arrow sweeping toward right phone */}
+            <div className="flex items-center gap-2 pt-2">
+              <span className="font-handwriting text-[20px] font-bold text-accent-purple -rotate-2 whitespace-nowrap">
+                level up skills
+              </span>
+              <svg width="145" height="46" viewBox="0 0 145 46" fill="none" className="overflow-visible">
+                <path
+                  d="M 4 14 C 34 40, 68 38, 78 22 C 86 10, 66 8, 68 22 C 70 36, 108 38, 138 18"
+                  stroke="#7B5CFF"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                <path
+                  d="M 129 14 L 140 17 L 134 27"
+                  stroke="#7B5CFF"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+              </svg>
+            </div>
           </div>
 
         </div>
@@ -416,7 +533,66 @@ export const InteractiveFlow = () => {
         <div className="w-full md:w-[50%] h-auto md:h-[75vh] flex items-end justify-end md:items-center md:justify-center absolute bottom-4 right-14 sm:bottom-6 sm:right-24 md:relative md:bottom-auto md:right-auto z-20 pointer-events-auto">
           
           {/* 3D iPhone Model */}
-          <div ref={phoneContainerRef} className="iphone-container w-[280px] h-[580px] md:w-[300px] md:h-[610px] scale-[0.60] xs:scale-[0.66] sm:scale-80 md:scale-100 origin-center md:-translate-x-[6vw]">
+          <div ref={phoneContainerRef} className="iphone-container relative w-[280px] h-[580px] md:w-[300px] md:h-[610px] scale-[0.60] xs:scale-[0.66] sm:scale-80 md:scale-100 origin-center md:-translate-x-[6vw]">
+            {/* Outside-the-frame handwritten callout + twisted arrow pointing to the button */}
+            {!isBooted && (
+              <div
+                className={`pointer-events-none hidden md:flex flex-col items-start absolute z-40 transition-opacity duration-300 ${
+                  isHolding ? 'opacity-30' : 'opacity-100'
+                }`}
+                style={{
+                  left: 'calc(100% - 105px)',
+                  top: '50%',
+                }}
+              >
+                <span
+                  className="font-handwriting text-[25px] font-bold leading-none text-accent-lime -rotate-6 whitespace-nowrap ml-32 -mb-1"
+                  style={{ textShadow: '0 2px 10px rgba(0,0,0,0.65)' }}
+                >
+                  press this button
+                </span>
+                <svg
+                  width="195"
+                  height="115"
+                  viewBox="0 0 200 120"
+                  fill="none"
+                  className="overflow-visible"
+                >
+                  {/* Dark outline for crisp contrast over both dark bg & cream screen */}
+                  <path
+                    d="M 176 12 C 166 48, 128 22, 110 38 C 94 52, 122 72, 112 52 C 100 34, 54 58, 14 96"
+                    stroke="#14100F"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                  <path
+                    d="M 27 97 L 12 98 L 16 83"
+                    stroke="#14100F"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                  {/* Bright lime doodle stroke */}
+                  <path
+                    d="M 176 12 C 166 48, 128 22, 110 38 C 94 52, 122 72, 112 52 C 100 34, 54 58, 14 96"
+                    stroke="#C8FF3D"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                  <path
+                    d="M 27 97 L 12 98 L 16 83"
+                    stroke="#C8FF3D"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </div>
+            )}
             <div 
               ref={phoneRef}
               className="w-full h-full iphone-frame flex flex-col"
@@ -462,25 +638,25 @@ export const InteractiveFlow = () => {
                       <div className="relative flex items-center justify-center">
                         {/* Ring 3 – outermost, slowest */}
                         <span
-                          className="absolute rounded-full border-2 border-accent-lime/20"
+                          className="absolute rounded-full border-2 border-accent-lime/35"
                           style={{
-                            width: 140, height: 140,
+                            width: 144, height: 144,
                             animation: 'ping-slow 2.4s cubic-bezier(0,0,0.2,1) infinite',
                           }}
                         />
                         {/* Ring 2 */}
                         <span
-                          className="absolute rounded-full border-2 border-accent-lime/35"
+                          className="absolute rounded-full border-2 border-accent-purple/30"
                           style={{
-                            width: 116, height: 116,
+                            width: 120, height: 120,
                             animation: 'ping-slow 2.4s cubic-bezier(0,0,0.2,1) 0.35s infinite',
                           }}
                         />
                         {/* Ring 1 – closest */}
                         <span
-                          className="absolute rounded-full border-2 border-accent-lime/55"
+                          className="absolute rounded-full border-2 border-accent-lime/70"
                           style={{
-                            width: 96, height: 96,
+                            width: 98, height: 98,
                             animation: 'ping-slow 2.4s cubic-bezier(0,0,0.2,1) 0.7s infinite',
                           }}
                         />
@@ -492,16 +668,19 @@ export const InteractiveFlow = () => {
                           onMouseLeave={stopHolding}
                           onTouchStart={startHolding}
                           onTouchEnd={stopHolding}
-                          className={`fingerprint-btn w-20 h-20 rounded-full bg-accent-lime/20 flex items-center justify-center relative cursor-pointer outline-none select-none transition-all duration-300 ${
+                          className={`fingerprint-btn w-20 h-20 rounded-full flex items-center justify-center relative cursor-pointer outline-none select-none transition-all duration-200 ${
                             isHolding
-                              ? 'scale-90 bg-accent-lime/60'
-                              : 'hover:scale-110 active:scale-95'
+                              ? 'translate-y-1 scale-95'
+                              : 'hover:-translate-y-0.5 hover:scale-105 active:translate-y-1 active:scale-95'
                           }`}
                           style={{
-                            border: `2.5px solid ${isHolding ? '#C8FF3D' : 'rgba(200,255,61,0.6)'}`,
+                            background: isHolding
+                              ? 'radial-gradient(circle at 35% 30%, #E7FF99 0%, #C8FF3D 65%, #AEEB1D 100%)'
+                              : 'radial-gradient(circle at 32% 28%, #E4FF8F 0%, #C8FF3D 60%, #B4F024 100%)',
+                            border: '3px solid #14100F',
                             boxShadow: isHolding
-                              ? '0 0 0 6px rgba(200,255,61,0.25), 0 0 32px rgba(200,255,61,0.5)'
-                              : '0 0 0 3px rgba(200,255,61,0.15), 0 0 18px rgba(200,255,61,0.25)',
+                              ? '0 2px 0 #14100F, 0 0 0 5px rgba(123,92,255,0.28), 0 0 32px rgba(200,255,61,0.75)'
+                              : '0 6px 0 #14100F, 0 0 0 4px rgba(200,255,61,0.28), 0 10px 26px rgba(200,255,61,0.55)',
                           }}
                         >
                           {/* Circular Progress Loader SVG */}
@@ -509,20 +688,20 @@ export const InteractiveFlow = () => {
                             <circle
                               cx="50%"
                               cy="50%"
-                              r="36"
-                              stroke="url(#progress-gradient)"
-                              strokeWidth="3.5"
+                              r="34"
+                              stroke="#7B5CFF"
+                              strokeWidth="4"
                               fill="transparent"
-                              strokeDasharray={2 * Math.PI * 36}
-                              strokeDashoffset={2 * Math.PI * 36 * (1 - bootProgress / 100)}
+                              strokeDasharray={2 * Math.PI * 34}
+                              strokeDashoffset={2 * Math.PI * 34 * (1 - bootProgress / 100)}
                               strokeLinecap="round"
                               className="transition-all"
                             />
                           </svg>
 
                           <Fingerprint
-                            className={`w-9 h-9 transition-all duration-300 ${
-                              isHolding ? 'text-accent-lime scale-110' : 'text-ink/50'
+                            className={`w-9 h-9 transition-all duration-200 ${
+                              isHolding ? 'text-accent-purple scale-110' : 'text-ink'
                             }`}
                           />
                         </button>
@@ -647,6 +826,25 @@ export const InteractiveFlow = () => {
           </div>
 
         </div>
+
+        {/* Subtle Scroll Down Indicator (visible after booting so users know to scroll) */}
+        {isBooted && (
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex flex-col items-center gap-1.5 opacity-80">
+            <span className="font-jetbrains text-[9px] uppercase tracking-[0.28em] text-white/50">
+              scroll down
+            </span>
+            <svg
+              width="14"
+              height="18"
+              viewBox="0 0 14 18"
+              fill="none"
+              style={{ animation: 'bounce-arrow 1.3s ease-in-out infinite' }}
+            >
+              <path d="M7 1V15" stroke="#C8FF3D" strokeOpacity="0.65" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M2 11L7 16L12 11" stroke="#C8FF3D" strokeOpacity="0.85" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+        )}
 
       </section>
 
@@ -900,8 +1098,54 @@ function MobileFlow() {
               // financial operating system
             </span>
 
-            {/* Phone with lock screen */}
-            <div className="relative flex-shrink-0" style={{ width: 220, height: 440, border: '3px solid #C8FF3D', borderRadius: 36, boxShadow: '0 0 0 1px rgba(200,255,61,0.25), 6px 6px 0px #C8FF3D', background: '#FBF7EF', overflow: 'hidden' }}>
+            {/* Phone with lock screen + outside callout */}
+            <div className="relative flex-shrink-0">
+              <div
+                className={`pointer-events-none flex flex-col items-start absolute z-30 transition-opacity duration-300 ${
+                  isHolding ? 'opacity-30' : 'opacity-100'
+                }`}
+                style={{ left: 'calc(100% - 68px)', top: '48%' }}
+              >
+                <span
+                  className="font-handwriting text-[16px] font-bold leading-none text-accent-lime -rotate-6 whitespace-nowrap ml-20 -mb-0.5"
+                  style={{ textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}
+                >
+                  press this button
+                </span>
+                <svg width="122" height="78" viewBox="0 0 200 120" fill="none" className="overflow-visible">
+                  <path
+                    d="M 176 12 C 166 48, 128 22, 110 38 C 94 52, 122 72, 112 52 C 100 34, 54 58, 14 96"
+                    stroke="#14100F"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                  <path
+                    d="M 27 97 L 12 98 L 16 83"
+                    stroke="#14100F"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                  <path
+                    d="M 176 12 C 166 48, 128 22, 110 38 C 94 52, 122 72, 112 52 C 100 34, 54 58, 14 96"
+                    stroke="#C8FF3D"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                  <path
+                    d="M 27 97 L 12 98 L 16 83"
+                    stroke="#C8FF3D"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </div>
+              <div className="relative" style={{ width: 220, height: 440, border: '3px solid #C8FF3D', borderRadius: 36, boxShadow: '0 0 0 1px rgba(200,255,61,0.25), 6px 6px 0px #C8FF3D', background: '#FBF7EF', overflow: 'hidden' }}>
               <div className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-4 bg-ink rounded-full z-10" />
               <div className="absolute inset-0 flex flex-col items-center justify-between p-5 pt-10 pb-10 z-20 select-none">
                 <div className="w-full flex justify-between font-jetbrains text-[8px] text-ink-muted uppercase tracking-widest">
@@ -917,23 +1161,31 @@ function MobileFlow() {
                 </div>
                 <div className="flex flex-col items-center gap-3">
                   <div className="relative flex items-center justify-center">
-                    {[140, 116, 96].map((size, i) => (
-                      <span key={i} className="absolute rounded-full border-2 border-accent-lime/30"
+                    {[130, 108, 88].map((size, i) => (
+                      <span key={i} className={`absolute rounded-full border-2 ${i === 1 ? 'border-accent-purple/30' : 'border-accent-lime/55'}`}
                         style={{ width: size, height: size, animation: `ping-slow 2.4s cubic-bezier(0,0,0.2,1) ${i * 0.35}s infinite` }} />
                     ))}
                     <button
                       onMouseDown={startHolding} onMouseUp={stopHolding} onMouseLeave={stopHolding}
                       onTouchStart={(e) => { e.preventDefault(); startHolding(); }} onTouchEnd={stopHolding}
-                      className="w-16 h-16 rounded-full bg-accent-lime/20 flex items-center justify-center relative outline-none select-none"
-                      style={{ border: `2px solid ${isHolding ? '#C8FF3D' : 'rgba(200,255,61,0.5)'}`, boxShadow: isHolding ? '0 0 0 4px rgba(200,255,61,0.25), 0 0 24px rgba(200,255,61,0.4)' : '0 0 0 2px rgba(200,255,61,0.1)', transform: isHolding ? 'scale(0.92)' : 'scale(1)', transition: 'transform 0.2s ease, box-shadow 0.2s ease' }}
+                      className="w-16 h-16 rounded-full flex items-center justify-center relative outline-none select-none"
+                      style={{
+                        background: 'radial-gradient(circle at 32% 28%, #E4FF8F 0%, #C8FF3D 60%, #B4F024 100%)',
+                        border: '2.5px solid #14100F',
+                        boxShadow: isHolding
+                          ? '0 2px 0 #14100F, 0 0 0 4px rgba(123,92,255,0.28), 0 0 24px rgba(200,255,61,0.7)'
+                          : '0 5px 0 #14100F, 0 0 0 3px rgba(200,255,61,0.25), 0 8px 20px rgba(200,255,61,0.5)',
+                        transform: isHolding ? 'translateY(3px) scale(0.95)' : 'translateY(0) scale(1)',
+                        transition: 'transform 0.18s ease, box-shadow 0.18s ease',
+                      }}
                     >
                       <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 64 64">
-                        <circle cx="32" cy="32" r="28" stroke="#C8FF3D" strokeWidth="3" fill="none"
-                          strokeDasharray={2 * Math.PI * 28}
-                          strokeDashoffset={2 * Math.PI * 28 * (1 - bootProgress / 100)}
+                        <circle cx="32" cy="32" r="27" stroke="#7B5CFF" strokeWidth="3.5" fill="none"
+                          strokeDasharray={2 * Math.PI * 27}
+                          strokeDashoffset={2 * Math.PI * 27 * (1 - bootProgress / 100)}
                           strokeLinecap="round" style={{ transition: 'stroke-dashoffset 0.05s linear' }} />
                       </svg>
-                      <Fingerprint className={`w-7 h-7 transition-colors duration-200 ${isHolding ? 'text-accent-lime' : 'text-ink/50'}`} />
+                      <Fingerprint className={`w-7 h-7 transition-all duration-200 ${isHolding ? 'text-accent-purple scale-110' : 'text-ink'}`} />
                     </button>
                   </div>
                   <div className="text-center space-y-0.5">
@@ -946,6 +1198,7 @@ function MobileFlow() {
                   </div>
                 </div>
               </div>
+            </div>
             </div>
 
             <div className="text-center space-y-1 max-w-xs">
@@ -960,12 +1213,36 @@ function MobileFlow() {
         )}
         {isBooted && (
           <>
-            <div className="relative flex-shrink-0 mt-2" style={{ width: 200, height: 380, border: `3px solid ${current.screenAccent}`, borderRadius: 36, boxShadow: `0 0 0 1px ${current.screenAccent}40, 6px 6px 0px ${current.screenAccent}`, background: current.screenBg === "bg-ink" ? "#14100F" : "#FBF7EF", overflow: "hidden", transition: "border-color 0.4s ease, box-shadow 0.4s ease" }}>
+            {/* Alternating TOP creative arrow (Phase 0 & 2) */}
+            {phase % 2 === 0 && (
+              <div className="flex items-center gap-1.5 -mb-1 pointer-events-none animate-fade-in">
+                <span className="font-handwriting text-[17px] font-bold -rotate-3" style={{ color: current.screenAccent }}>
+                  {phase === 0 ? 'instant ₹' : 'level up!'}
+                </span>
+                <svg width="46" height="24" viewBox="0 0 46 24" fill="none" className="overflow-visible">
+                  <path d="M 4 6 C 20 2, 34 6, 38 20" stroke={current.screenAccent} strokeWidth="2" strokeLinecap="round" fill="none" />
+                  <path d="M 32 15 L 38 21 L 43 14" stroke={current.screenAccent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                </svg>
+              </div>
+            )}
+            <div className="relative flex-shrink-0 mt-1" style={{ width: 200, height: 380, border: `3px solid ${current.screenAccent}`, borderRadius: 36, boxShadow: `0 0 0 1px ${current.screenAccent}40, 6px 6px 0px ${current.screenAccent}`, background: current.screenBg === "bg-ink" ? "#14100F" : "#FBF7EF", overflow: "hidden", transition: "border-color 0.4s ease, box-shadow 0.4s ease" }}>
               <div className="absolute top-3 left-1/2 -translate-x-1/2 w-14 h-3.5 rounded-full z-10" style={{ background: current.screenBg === "bg-ink" ? "#000" : "#14100F" }} />
               <div key={current.key} className="w-full h-full animate-fade-in">
                 {current.screenContent}
               </div>
             </div>
+            {/* Alternating BOTTOM creative arrow (Phase 1) */}
+            {phase % 2 === 1 && (
+              <div className="flex items-center gap-1.5 -my-1 pointer-events-none animate-fade-in">
+                <svg width="46" height="24" viewBox="0 0 46 24" fill="none" className="overflow-visible">
+                  <path d="M 4 18 C 20 22, 34 18, 38 4" stroke={current.screenAccent} strokeWidth="2" strokeLinecap="round" fill="none" />
+                  <path d="M 32 9 L 38 3 L 43 10" stroke={current.screenAccent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                </svg>
+                <span className="font-handwriting text-[17px] font-bold rotate-2" style={{ color: current.screenAccent }}>
+                  campus gigs!
+                </span>
+              </div>
+            )}
             <div className="w-full text-center max-w-xs mx-auto px-2">
               <h2 className={`font-bricolage text-4xl font-extrabold uppercase tracking-tight leading-none mb-1 ${current.labelColor} transition-colors duration-300`}>
                 {current.label}
@@ -977,11 +1254,20 @@ function MobileFlow() {
                 {current.desc}
               </p>
             </div>
-            <div className="flex gap-2 items-center pb-1">
-              {MOBILE_PHASES.map((p, i) => (
-                <div key={p.key} className="rounded-full transition-all duration-300"
-                  style={{ width: i === phase ? 20 : 6, height: 6, background: i === phase ? current.screenAccent : "rgba(255,255,255,0.2)" }} />
-              ))}
+            <div className="flex items-center gap-4 pb-1">
+              <div className="flex gap-2 items-center">
+                {MOBILE_PHASES.map((p, i) => (
+                  <div key={p.key} className="rounded-full transition-all duration-300"
+                    style={{ width: i === phase ? 20 : 6, height: 6, background: i === phase ? current.screenAccent : "rgba(255,255,255,0.2)" }} />
+                ))}
+              </div>
+              <div className="flex items-center gap-1 opacity-60 pointer-events-none">
+                <span className="font-jetbrains text-[8px] uppercase tracking-[0.2em] text-white/60">scroll</span>
+                <svg width="10" height="12" viewBox="0 0 14 18" fill="none" style={{ animation: 'bounce-arrow 1.3s ease-in-out infinite' }}>
+                  <path d="M7 1V15" stroke="#C8FF3D" strokeWidth="1.8" strokeLinecap="round" />
+                  <path d="M2 11L7 16L12 11" stroke="#C8FF3D" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
             </div>
           </>
         )}
