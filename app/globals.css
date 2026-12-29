@@ -81,6 +81,10 @@ body {
   font-family: 'JetBrains Mono', monospace;
 }
 
+.font-handwriting {
+  font-family: 'Caveat', cursive;
+}
+
 /* Backward-compat aliases */
 .font-cabinet {
   font-family: 'Bricolage Grotesque', sans-serif;
