@@ -39,6 +39,8 @@ export interface Post {
   categoryColor: string;
   /** Post author. */
   author: BlogAuthor;
+  /** Optional author bio override (e.g. from WordPress). */
+  authorBio?: string;
   /** Publication date in ISO 8601, e.g. "2026-08-05". */
   date: string;
   /** Human reading-time label, e.g. "7 min read". */
@@ -56,9 +58,11 @@ export interface Post {
   featured?: boolean;
   /**
    * Key the route uses to resolve the article body component.
-   * `null` means the post renders the generic article shell.
+   * `null` means the post renders the generic or WordPress article shell.
    */
   bodyKey: string | null;
+  /** Optional rendered HTML body (used when fetched from WordPress). */
+  contentHtml?: string;
 }
 
 // ─── Authors ─────────────────────────────────────────────────────────────────
@@ -240,6 +244,53 @@ export function getRelatedPosts(slug: string, count = 3): Post[] {
   );
 
   return [...differentCategory, ...sameCategory].slice(0, count);
+}
+
+/**
+ * Related posts computed against an arbitrary list of posts (e.g. live WordPress posts).
+ */
+export function getRelatedPostsFromList(posts: Post[], slug: string, count = 3): Post[] {
+  const current = posts.find((post) => post.slug === slug);
+  const others = posts.filter((post) => post.slug !== slug);
+
+  if (!current) {
+    return others.slice(0, count);
+  }
+
+  const differentCategory = others.filter(
+    (post) => post.category !== current.category,
+  );
+  const sameCategory = others.filter(
+    (post) => post.category === current.category,
+  );
+
+  return [...differentCategory, ...sameCategory].slice(0, count);
+}
+
+/**
+ * Fetch all posts: uses WordPress when `WORDPRESS_API_URL` is configured and
+ * returns at least one post; otherwise falls back to the static `POSTS` list.
+ */
+export async function getPosts(): Promise<Post[]> {
+  const { fetchWordPressPosts } = await import('./wordpress');
+  const wpPosts = await fetchWordPressPosts();
+  if (wpPosts && wpPosts.length > 0) {
+    return wpPosts;
+  }
+  return POSTS;
+}
+
+/**
+ * Fetch a single post by slug: checks WordPress first when configured,
+ * then falls back to the static `POSTS` catalogue.
+ */
+export async function getPost(slug: string): Promise<Post | undefined> {
+  const { fetchWordPressPostBySlug } = await import('./wordpress');
+  const wpPost = await fetchWordPressPostBySlug(slug);
+  if (wpPost) {
+    return wpPost;
+  }
+  return getPostBySlug(slug);
 }
 
 // ─── FAQ content for the featured post (mirrors the visible FAQ) ────────────

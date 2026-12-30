@@ -81,6 +81,10 @@ body {
   font-family: 'JetBrains Mono', monospace;
 }
 
+.font-handwriting {
+  font-family: 'Caveat', cursive;
+}
+
 /* Backward-compat aliases */
 .font-cabinet {
   font-family: 'Bricolage Grotesque', sans-serif;
@@ -436,4 +440,85 @@ body {
   [class*="blur-[12"] {
     display: none !important;
   }
+}
+
+/* ── WordPress article body typography ─────────────────────────────────── */
+.wp-content > * + * {
+  margin-top: 1.25rem;
+}
+
+.wp-content h2 {
+  font-family: var(--font-bricolage);
+  font-weight: 800;
+  font-size: 1.875rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin-top: 2.5rem;
+}
+
+.wp-content h3 {
+  font-family: var(--font-bricolage);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--color-ink);
+  margin-top: 2rem;
+}
+
+.wp-content a {
+  color: var(--color-accent-purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.wp-content ul,
+.wp-content ol {
+  padding-left: 1.5rem;
+}
+
+.wp-content ul {
+  list-style-type: disc;
+}
+
+.wp-content ol {
+  list-style-type: decimal;
+}
+
+.wp-content li + li {
+  margin-top: 0.4rem;
+}
+
+.wp-content blockquote {
+  border-left: 4px solid var(--color-accent-purple);
+  background: #ffffff;
+  padding: 1rem 1.25rem;
+  border-radius: 0 1rem 1rem 0;
+  font-style: italic;
+  color: var(--color-ink);
+}
+
+.wp-content img {
+  border-radius: 1.25rem;
+  border: 1.6px solid var(--color-ink);
+  box-shadow: 5px 5px 0px #14100F;
+  max-width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.wp-content pre,
+.wp-content code {
+  font-family: var(--font-jetbrains);
+  font-size: 0.9em;
+}
+
+.wp-content pre {
+  background: var(--color-ink);
+  color: var(--color-bg-primary);
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  overflow-x: auto;
 }

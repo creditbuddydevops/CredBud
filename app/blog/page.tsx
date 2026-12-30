@@ -15,7 +15,7 @@ import { GrainOverlay } from '@/components/landing/shared/GrainOverlay';
 import { FinalCTA } from '@/components/landing/FinalCTA';
 import { FooterShutter } from '@/components/landing/Footer/FooterShutter';
 import { BlogCard } from '@/components/blog/BlogCard';
-import { POSTS } from '@/lib/blog/posts';
+import { getPosts } from '@/lib/blog/posts';
 import {
   buildMetadata,
   generateWebPage,
@@ -55,10 +55,8 @@ export const metadata = buildMetadata({
   ],
 });
 
-// ─── Derived data ─────────────────────────────────────────────────────────────
-
-const featuredPost = POSTS.find((post) => post.featured);
-const gridPosts = POSTS.filter((post) => !post.featured);
+// Revalidate every 60s so newly published WordPress posts appear automatically.
+export const revalidate = 60;
 
 // ─── Structured Data ─────────────────────────────────────────────────────────
 
@@ -75,25 +73,36 @@ const webPageJsonLd = JSON.stringify(
   }),
 );
 
-/** BlogPosting JSON-LD per article, now pointing at the real `/blog/<slug>` routes. */
-const articleJsonLds = POSTS.map((post) =>
-  JSON.stringify(
-    generateBlogPosting({
-      title: post.title,
-      description: post.excerpt,
-      path: `/blog/${post.slug}`,
-      author: post.author.name,
-      datePublished: post.date,
-      category: post.category,
-      readTime: post.readingTime,
-      ...(post.coverImage && { image: `${SITE_URL}${post.coverImage}` }),
-    }),
-  ),
-);
-
 // ─── Page Component ──────────────────────────────────────────────────────────
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getPosts();
+  const featuredPost = posts.find((post) => post.featured) ?? posts[0];
+  const gridPosts = featuredPost
+    ? posts.filter((post) => post.slug !== featuredPost.slug)
+    : posts;
+
+  /** BlogPosting JSON-LD per article, pointing at `/blog/<slug>`. */
+  const articleJsonLds = posts.map((post) => {
+    const imageUrl = post.coverImage
+      ? post.coverImage.startsWith('http')
+        ? post.coverImage
+        : `${SITE_URL}${post.coverImage}`
+      : undefined;
+    return JSON.stringify(
+      generateBlogPosting({
+        title: post.title,
+        description: post.excerpt,
+        path: `/blog/${post.slug}`,
+        author: post.author.name,
+        datePublished: post.date,
+        category: post.category,
+        readTime: post.readingTime,
+        ...(imageUrl && { image: imageUrl }),
+      }),
+    );
+  });
+
   return (
     <SmoothScroll>
       <GrainOverlay />

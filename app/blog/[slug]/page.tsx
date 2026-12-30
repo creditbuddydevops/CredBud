@@ -23,10 +23,12 @@ import { ShareBar } from '@/components/blog/ShareBar';
 import { RelatedPosts } from '@/components/blog/RelatedPosts';
 import { BuildCibilScorePost } from '@/components/blog/posts/BuildCibilScorePost';
 import { GenericPost } from '@/components/blog/posts/GenericPost';
+import { WordPressPost } from '@/components/blog/posts/WordPressPost';
 import {
-  getPostBySlug,
+  getPost,
+  getPosts,
   getAllPostSlugs,
-  getRelatedPosts,
+  getRelatedPostsFromList,
   BUILD_CIBIL_FAQS,
   BUILD_CIBIL_STEPS,
   type Post,
@@ -40,13 +42,16 @@ import {
   SITE_URL,
 } from '@/lib/seo';
 
-// Fully static blog — only known slugs render; anything else 404s.
-export const dynamicParams = false;
+// Allow new WordPress slugs to render on-demand without a full rebuild.
+export const dynamicParams = true;
+export const revalidate = 60;
 
 // ─── Static params ───────────────────────────────────────────────────────────
 
-export function generateStaticParams() {
-  return getAllPostSlugs().map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  const posts = await getPosts();
+  const slugs = posts.length > 0 ? posts.map((p) => p.slug) : getAllPostSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 // ─── Metadata ────────────────────────────────────────────────────────────────
@@ -57,7 +62,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPost(slug);
   if (!post) {
     return buildMetadata({
       title: 'Article not found',
@@ -99,12 +104,15 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPost(slug);
   if (!post) notFound();
 
   const resolved = post.bodyKey ? BODY_REGISTRY[post.bodyKey] : undefined;
-  const BodyComponent: BodyComponent = resolved ?? GenericPost;
-  const related = getRelatedPosts(post.slug, 3);
+  const BodyComponent: BodyComponent = post.contentHtml
+    ? WordPressPost
+    : (resolved ?? GenericPost);
+  const allPosts = await getPosts();
+  const related = getRelatedPostsFromList(allPosts, post.slug, 3);
 
   // ── Structured data ─────────────────────────────────────────────────────
   const webPageJsonLd = JSON.stringify(
@@ -121,6 +129,12 @@ export default async function BlogPostPage({
     }),
   );
 
+  const imageUrl = post.coverImage
+    ? post.coverImage.startsWith('http')
+      ? post.coverImage
+      : `${SITE_URL}${post.coverImage}`
+    : undefined;
+
   const blogPostingJsonLd = JSON.stringify(
     generateBlogPosting({
       title: post.title,
@@ -130,7 +144,7 @@ export default async function BlogPostPage({
       datePublished: post.date,
       category: post.category,
       readTime: post.readingTime,
-      ...(post.coverImage && { image: `${SITE_URL}${post.coverImage}` }),
+      ...(imageUrl && { image: imageUrl }),
     }),
   );
 

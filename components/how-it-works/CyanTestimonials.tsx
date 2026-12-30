@@ -73,23 +73,23 @@ export const CyanTestimonials = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6">
             {REVIEWS.map((r, i) => (
               <div
                 key={i}
-                className={`review-card-item ${r.color} brutal-card p-6 flex flex-col justify-between min-h-[260px] hover:translate-y-[-4px] transition-transform duration-300`}
+                className={`review-card-item ${r.color} brutal-card p-3.5 sm:p-6 flex flex-col justify-between h-full hover:translate-y-[-4px] transition-transform duration-300`}
                 style={{ boxShadow: '4px 4px 0px #14100F' }}
               >
-                <p className="font-bricolage font-bold text-sm md:text-base leading-snug">
+                <p className="font-bricolage font-bold text-xs sm:text-base leading-snug">
                   {r.quote}
                 </p>
-                <div className="flex items-center gap-3 pt-6">
-                  <div className="w-9 h-9 rounded-full bg-white brutal-border flex items-center justify-center font-bricolage font-extrabold text-ink text-sm">
+                <div className="flex items-center gap-2 sm:gap-3 pt-4 sm:pt-5">
+                  <div className="w-7 h-7 sm:w-9 sm:h-9 shrink-0 rounded-full bg-white brutal-border flex items-center justify-center font-bricolage font-extrabold text-ink text-xs sm:text-sm">
                     {r.initial}
                   </div>
-                  <div>
-                    <h4 className="font-bricolage font-extrabold text-xs">{r.name}</h4>
-                    <p className="font-jetbrains text-[10px] opacity-75">{r.role}</p>
+                  <div className="min-w-0">
+                    <h4 className="font-bricolage font-extrabold text-[11px] sm:text-xs truncate">{r.name}</h4>
+                    <p className="font-jetbrains text-[9px] sm:text-[10px] opacity-75 truncate">{r.role}</p>
                   </div>
                 </div>
               </div>

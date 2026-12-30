@@ -21,7 +21,7 @@
 
 import type { MetadataRoute } from 'next';
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/seo';
-import { getAllPostSlugs, getPostBySlug } from '@/lib/blog/posts';
+import { getPosts } from '@/lib/blog/posts';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -44,25 +44,27 @@ const LAUNCH = new Date('2026-09-28');
 /** Last time legal copy was reviewed and updated. */
 const LEGAL_UPDATE = new Date('2026-08-01');
 
-// ─── Blog post entries (additive — one URL per published post) ────────────────
-
-const blogPostEntries: MetadataRoute.Sitemap = getAllPostSlugs().map(
-  (slug): MetadataRoute.Sitemap[number] => {
-    const post = getPostBySlug(slug);
-    const cover = post?.coverImage ? `${SITE_URL}${post.coverImage}` : ogImageUrl;
-    return {
-      url: url(`/blog/${slug}`),
-      lastModified: post ? new Date(post.date) : TODAY,
-      changeFrequency: 'monthly',
-      priority: 0.75,
-      images: [cover],
-    };
-  },
-);
-
 // ─── Sitemap ──────────────────────────────────────────────────────────────────
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPosts();
+  const blogPostEntries: MetadataRoute.Sitemap = posts.map(
+    (post): MetadataRoute.Sitemap[number] => {
+      const cover = post.coverImage
+        ? post.coverImage.startsWith('http')
+          ? post.coverImage
+          : `${SITE_URL}${post.coverImage}`
+        : ogImageUrl;
+      return {
+        url: url(`/blog/${post.slug}`),
+        lastModified: new Date(post.date),
+        changeFrequency: 'monthly',
+        priority: 0.75,
+        images: [cover],
+      };
+    },
+  );
+
   return [
 
     // ── Home ──────────────────────────────────────────────────────────────────
