@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { KeywordHighlight } from './shared/KeywordHighlight';
+import { DownloadAppSelector } from './shared/DownloadAppSelector';
 
 export const FinalCTA = () => {
   return (
@@ -16,9 +17,8 @@ export const FinalCTA = () => {
         <p className="font-jakarta text-xl text-ink-muted mb-12 max-w-2xl mx-auto">
           Join thousands of students already building their financial future with CreditBuddy.
         </p>
-        <button suppressHydrationWarning className="px-10 py-5 bg-ink text-bg-primary rounded-full font-bricolage font-bold text-lg brutal-pill brutal-shadow-purple transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
-          Download the App →
-        </button>
+
+        <DownloadAppSelector align="center" size="lg" />
       </div>
     </section>
   );

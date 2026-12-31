@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from 'react';
 import { KeywordHighlight } from '../shared/KeywordHighlight';
+import { DownloadAppSelector } from '../shared/DownloadAppSelector';
 import gsap from 'gsap';
 
 export const ShowcaseEarn = () => {
@@ -54,9 +55,7 @@ export const ShowcaseEarn = () => {
             Don&apos;t just borrow. Earn. Our curated campus gig board and powerful referral program help you make money while you study.
           </p>
           <div className="earn-showcase-fade pt-4">
-            <button className="px-6 py-3 bg-ink text-bg-primary rounded-full font-bricolage font-bold brutal-pill brutal-shadow-purple hover:scale-105 transition-transform duration-300">
-              Explore Gigs →
-            </button>
+            <DownloadAppSelector align="left" size="md" />
           </div>
         </div>
 
