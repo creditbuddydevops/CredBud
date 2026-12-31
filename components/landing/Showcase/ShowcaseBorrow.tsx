@@ -187,7 +187,7 @@ export const ShowcaseBorrow = () => {
                         <span className="font-jetbrains text-[8px] text-white/70 uppercase tracking-wider">APPROVED CREDIT LINE</span>
                         <Zap className="w-4 h-4 text-accent-lime" />
                       </div>
-                      <p className="font-bricolage text-2xl md:text-3xl font-extrabold text-white">₹5,000</p>
+                      <p className="font-bricolage text-2xl md:text-3xl font-extrabold text-white">₹10,000</p>
                       <div className="flex items-center justify-between pt-1 text-[8px]">
                         <span className="font-jetbrains text-accent-lime font-bold">● Instant UPI Withdrawal</span>
                         <span className="font-jetbrains text-white/60">0% Interest</span>
@@ -325,7 +325,7 @@ export const ShowcaseBorrow = () => {
             {/* Smooth White Fog Layer + Overlay Text at Bottom */}
             <div className="relative z-20 mt-auto pt-24 pb-2 px-6 -mx-6 md:-mx-8 -mb-6 md:-mb-8 bg-gradient-to-t from-white via-white/95 to-transparent backdrop-blur-[2px]">
               <h3 className="font-bricolage text-4xl md:text-5xl font-extrabold relative z-20 text-ink">
-                Up to ₹5,000
+                Up to ₹10,000
               </h3>
               <p className="font-jakarta text-ink-muted text-base md:text-lg mt-2 relative z-20 font-semibold">
                 Instant credit line linked directly to your student ID
